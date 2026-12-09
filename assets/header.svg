@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Matheus Alves Passos - Data Science, Automation and AI">
+  <title>Matheus Alves Passos - Data Science · Automation · AI</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1626"/>
+      <stop offset="1" stop-color="#12243a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#36c9e9" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#36c9e9" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#36c9e9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#36c9e9" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#36c9e9" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#36c9e9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0b1626" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#0b1626" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#0b1626" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect width="1200" height="320" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .grid   { animation: pan 12s linear infinite; }
+    .scan   { animation: sweep 7s ease-in-out infinite; }
+    .line   { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 8s ease-in-out infinite; }
+    .area   { opacity: 0; animation: areaIn 8s ease-in-out infinite; }
+    .pt     { transform-box: fill-box; transform-origin: center; opacity: 0; animation: pop 8s ease-in-out infinite; }
+    .bar    { transform-box: fill-box; transform-origin: bottom; animation: grow 5s ease-in-out infinite alternate; }
+    .px     { opacity: 0; animation: rise 9s linear infinite; }
+    .t1     { opacity: 0; animation: up .9s ease-out .2s forwards; }
+    .t2     { opacity: 0; animation: up .9s ease-out .6s forwards; }
+    .t3     { opacity: 0; animation: up .9s ease-out 1s forwards; }
+    .accent { transform-box: fill-box; transform-origin: left; transform: scaleX(0); animation: stretch .8s ease-out .5s forwards; }
+    .cursor { animation: blink 1.1s steps(1) infinite; }
+
+    @keyframes pan    { from { transform: translate(0, 0); } to { transform: translate(-40px, -40px); } }
+    @keyframes sweep  { 0% { transform: translateX(-300px); } 100% { transform: translateX(1300px); } }
+    @keyframes draw   { 0% { stroke-dashoffset: 1; } 45%, 85% { stroke-dashoffset: 0; opacity: 1; } 95% { stroke-dashoffset: 0; opacity: 0; } 100% { stroke-dashoffset: 1; opacity: 0; } }
+    @keyframes areaIn { 0%, 30% { opacity: 0; } 50%, 85% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes pop    { 0%, 40% { opacity: 0; transform: scale(.2); } 50% { opacity: 1; transform: scale(1.4); } 55%, 85% { opacity: 1; transform: scale(1); } 95%, 100% { opacity: 0; transform: scale(1); } }
+    @keyframes grow   { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+    @keyframes rise   { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: .55; } 80% { opacity: .35; } 100% { opacity: 0; transform: translateY(-260px); } }
+    @keyframes up     { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes stretch{ to { transform: scaleX(1); } }
+    @keyframes blink  { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .grid, .scan, .bar, .px, .cursor { animation: none; }
+      .line { animation: none; stroke-dashoffset: 0; }
+      .area, .pt, .t1, .t2, .t3 { animation: none; opacity: 1; }
+      .accent { animation: none; transform: none; }
+    }
+  </style>
+
+  <g clip-path="url(#frame)">
+    <!-- background -->
+    <rect width="1200" height="320" fill="url(#bg)"/>
+    <g class="grid">
+      <rect x="0" y="0" width="1280" height="400" fill="url(#grid)"/>
+    </g>
+
+    <!-- rising pixels (game nod) -->
+    <g fill="#36c9e9">
+      <rect class="px" x="820"  y="330" width="8"  height="8"  style="animation-delay:0s"/>
+      <rect class="px" x="760"  y="340" width="6"  height="6"  style="animation-delay:2.5s"/>
+      <rect class="px" x="880"  y="335" width="10" height="10" style="animation-delay:5s"/>
+      <rect class="px" x="990"  y="345" width="6"  height="6"  style="animation-delay:1.2s"/>
+      <rect class="px" x="1090" y="330" width="8"  height="8"  style="animation-delay:3.8s"/>
+      <rect class="px" x="1150" y="340" width="6"  height="6"  style="animation-delay:6.5s"/>
+      <rect class="px" x="740"  y="345" width="6"  height="6"  style="animation-delay:7.4s"/>
+    </g>
+
+    <!-- bars, bottom right -->
+    <g fill="#36c9e9" fill-opacity="0.13">
+      <rect class="bar" x="1000" y="250" width="18" height="70"  style="animation-delay:0s"/>
+      <rect class="bar" x="1026" y="220" width="18" height="100" style="animation-delay:.6s"/>
+      <rect class="bar" x="1052" y="235" width="18" height="85"  style="animation-delay:1.2s"/>
+      <rect class="bar" x="1078" y="190" width="18" height="130" style="animation-delay:.3s"/>
+      <rect class="bar" x="1104" y="205" width="18" height="115" style="animation-delay:.9s"/>
+      <rect class="bar" x="1130" y="170" width="18" height="150" style="animation-delay:1.5s"/>
+      <rect class="bar" x="1156" y="185" width="18" height="135" style="animation-delay:.45s"/>
+    </g>
+
+    <!-- line chart -->
+    <path class="area" d="M730 236 L792 214 L854 226 L916 170 L978 186 L1040 128 L1100 146 L1160 82 L1160 320 L730 320 Z" fill="url(#area)"/>
+    <path class="line" pathLength="1" d="M730 236 L792 214 L854 226 L916 170 L978 186 L1040 128 L1100 146 L1160 82" fill="none" stroke="#36c9e9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="#0b1626" stroke="#36c9e9" stroke-width="2.5">
+      <circle class="pt" cx="792"  cy="214" r="5" style="animation-delay:.25s"/>
+      <circle class="pt" cx="916"  cy="170" r="5" style="animation-delay:.75s"/>
+      <circle class="pt" cx="1040" cy="128" r="5" style="animation-delay:1.25s"/>
+      <circle class="pt" cx="1160" cy="82"  r="6" style="animation-delay:1.75s"/>
+    </g>
+
+    <!-- scan light -->
+    <rect class="scan" x="0" y="0" width="260" height="320" fill="url(#scan)"/>
+
+    <!-- readability fade behind the text -->
+    <rect width="760" height="320" fill="url(#fadeL)"/>
+
+    <!-- text -->
+    <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+      <text class="t1" x="70" y="132" font-size="50" font-weight="700" fill="#f4f7fb" letter-spacing="-0.5">Matheus Alves Passos</text>
+      <rect class="accent" x="72" y="154" width="96" height="4" rx="2" fill="#36c9e9"/>
+      <text class="t2" x="70" y="200" font-size="26" font-weight="600" fill="#36c9e9">Data Science · Automation · AI</text>
+      <text class="t3" x="70" y="242" font-size="19" fill="#9fb3c8">Data Analysis Intern @ Vale  ·  CS @ FAESA  ·  Game Dev (Unity / C#)<tspan class="cursor" fill="#36c9e9" font-weight="700"> _</tspan></text>
+    </g>
+
+    <!-- frame -->
+    <rect x="0.5" y="0.5" width="1199" height="319" rx="14" fill="none" stroke="#36c9e9" stroke-opacity="0.18"/>
+  </g>
+</svg>
